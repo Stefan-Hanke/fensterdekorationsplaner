@@ -32,5 +32,7 @@ Alle Ornamente stehen in [`js/ornaments.js`](js/ornaments.js). Jedes wird als SV
 
 ## Veröffentlichung
 
-Jeder Push auf `main` wird per GitHub Actions auf GitHub Pages veröffentlicht
-(Einstellungen → Pages → Source: „GitHub Actions“).
+Live: https://stefan-hanke.github.io/fensterdekorationsplaner/
+
+Jeder Push auf `main` wird automatisch über GitHub Pages veröffentlicht
+(Einstellungen → Pages → „Deploy from a branch“, `main` / Root).
