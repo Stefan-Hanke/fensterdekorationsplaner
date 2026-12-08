@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fensterdekorationsplaner</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪟</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>🪟 Fensterdekorationsplaner</h1>
+    <div class="actions">
+      <button id="btn-undo" title="Rückgängig (Strg+Z)">↶ Rückgängig</button>
+      <button id="btn-redo" title="Wiederholen (Strg+Y)">↷ Wiederholen</button>
+      <span class="sep"></span>
+      <button id="btn-png" title="Aktuelles Fenster als Bild speichern">🖼️ Bild</button>
+      <button id="btn-print" title="Plan mit Stückliste drucken">🖨️ Plan drucken</button>
+      <button id="btn-templates" title="Ornamente in Originalgröße als Bastelvorlage drucken">✂️ Schablonen 1:1</button>
+      <span class="sep"></span>
+      <button id="btn-export" title="Projekt als Datei speichern">💾 Projekt speichern</button>
+      <label class="button" title="Projektdatei laden">📂 Laden<input type="file" id="file-import" accept=".json,application/json" hidden></label>
+      <span id="save-state" class="save-state">gespeichert</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Linke Spalte: Fenster + Ornament-Sammlung -->
+    <aside class="panel left">
+      <section>
+        <h2>Fenster</h2>
+        <div id="window-list" class="window-list"></div>
+        <div class="row">
+          <button id="btn-add-window">＋ Neu</button>
+          <button id="btn-dup-window">Duplizieren</button>
+          <button id="btn-del-window" class="danger">Löschen</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Fenstermaße</h2>
+        <label>Vorlage
+          <select id="win-preset">
+            <option value="">– Vorlage wählen –</option>
+          </select>
+        </label>
+        <label>Name <input id="win-name" type="text"></label>
+        <div class="grid2">
+          <label>Breite (cm) <input id="win-width" type="number" min="20" max="400" step="1"></label>
+          <label>Höhe (cm) <input id="win-height" type="number" min="20" max="400" step="1"></label>
+          <label>Flügel/Felder nebeneinander <input id="win-cols" type="number" min="1" max="8"></label>
+          <label>Felder übereinander <input id="win-rows" type="number" min="1" max="8"></label>
+          <label>Rahmenbreite (cm) <input id="win-frame" type="number" min="1" max="20"></label>
+          <label>Rahmenfarbe <input id="win-frame-color" type="color"></label>
+        </div>
+        <label>Ansicht
+          <select id="win-scene">
+            <option value="day">Tag</option>
+            <option value="night">Abend (beleuchtet)</option>
+          </select>
+        </label>
+        <button id="btn-clear" class="danger small">Alle Ornamente entfernen</button>
+      </section>
+    </aside>
+
+    <!-- Mitte: Zeichenfläche -->
+    <section class="stage-wrap">
+      <div class="palette">
+        <div id="season-tabs" class="tabs"></div>
+        <div id="palette" class="palette-items"></div>
+        <p class="hint">Antippen fügt in der Fenstermitte ein, oder auf das Fenster ziehen.</p>
+      </div>
+      <div id="stage-box" class="stage-box">
+        <svg id="stage" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <details class="bom" open>
+        <summary>Stückliste für dieses Fenster</summary>
+        <div id="bom"></div>
+      </details>
+    </section>
+
+    <!-- Rechte Spalte: Eigenschaften -->
+    <aside class="panel right">
+      <section id="props">
+        <h2>Ornament</h2>
+        <p id="props-empty" class="muted">Ornament anklicken, um es zu bearbeiten.</p>
+        <div id="props-form" hidden>
+          <div class="prop-head"><span id="prop-preview"></span><strong id="prop-name"></strong></div>
+          <label>Größe (cm) <input id="prop-size" type="number" min="1" max="300" step="0.5"></label>
+          <input id="prop-size-range" type="range" min="2" max="100" step="0.5">
+          <label>Drehung (°) <input id="prop-rot" type="number" min="-180" max="180" step="1"></label>
+          <input id="prop-rot-range" type="range" min="-180" max="180" step="1">
+          <label>Farbe <input id="prop-color" type="color"></label>
+          <div id="swatches" class="swatches"></div>
+          <label class="check"><input id="prop-flip" type="checkbox"> Gespiegelt</label>
+          <div class="row wrap">
+            <button id="btn-dup">Duplizieren</button>
+            <button id="btn-front">Nach vorne</button>
+            <button id="btn-back">Nach hinten</button>
+            <button id="btn-del" class="danger">Löschen</button>
+          </div>
+        </div>
+      </section>
+      <section class="help">
+        <h2>Tipps</h2>
+        <ul>
+          <li>Ornament ziehen = verschieben</li>
+          <li>Runder Griff unten rechts = Größe</li>
+          <li>Griff oben = drehen</li>
+          <li>Pfeiltasten = fein verschieben (Shift = 5 cm)</li>
+          <li>Entf = löschen, Strg+D = duplizieren</li>
+          <li>Alles wird automatisch im Browser gespeichert.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <div id="print-area"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
